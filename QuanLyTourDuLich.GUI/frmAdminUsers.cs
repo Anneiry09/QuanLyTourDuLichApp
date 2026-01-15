@@ -77,24 +77,42 @@ namespace QuanLyTourDuLich.GUI
 
         private void frmAdminUsers_Load(object sender, EventArgs e)
         {
-            LoadUsers(); // Tải danh sách khi form load
+            LoadAllUsers(); // Tải danh sách khi form load
         }
 
         // Tải danh sách user
-        private void LoadUsers() // Có thể thêm List<User_tour> users nếu có tìm kiếm
+        private void LoadAllUsers()
         {
             try
             {
                 var userList = userBUS.GetAllUsers(); // Gọi BUS
+                LoadUsers(userList); // Gọi hàm overload
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tải danh sách người dùng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void LoadUsers(List<User_tour> userList)
+        {
+            try
+            {
                 userBindingSource.DataSource = userList;
 
                 if (dgvUsers.Rows.Count > 0) { dgvUsers.ClearSelection(); }
                 ClearForm(); // Xóa trắng form chi tiết
                 btnDelete.Enabled = false; // Tắt nút xóa ban đầu
+
+                // Thông báo nếu tìm kiếm không ra kết quả
+                if (!userList.Any() && !string.IsNullOrWhiteSpace(txtSearch.Text))
+                {
+                    MessageBox.Show("Không tìm thấy người dùng nào khớp với từ khóa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải danh sách người dùng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi hiển thị danh sách người dùng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -110,12 +128,15 @@ namespace QuanLyTourDuLich.GUI
                 txtPhone.Text = selectedUser.Phone?.ToString() ?? string.Empty;
                 chkIsAdmin.Checked = selectedUser.IsAdmin; // Hiển thị trạng thái Admin
 
+                txtUsername.ReadOnly = true; // Không cho phép sửa Username
+                btnAdd.Enabled = false;
+                btnUpdate.Enabled = true;
+                btnDelete.Enabled = true;
                 btnDelete.Enabled = true; // Bật nút xóa khi chọn user
             }
             else
             {
-                ClearForm();
-                btnDelete.Enabled = false; // Tắt nút xóa
+                ClearForm(); // Tắt nút xóa
             }
         }
 
@@ -128,17 +149,141 @@ namespace QuanLyTourDuLich.GUI
             txtEmail.Clear();
             txtPhone.Clear();
             chkIsAdmin.Checked = false; // Bỏ check
+
+            txtUsername.ReadOnly = false; // Cho phép nhập Username khi thêm mới
+            btnAdd.Enabled = true;
+            btnUpdate.Enabled = false;
+            btnDelete.Enabled = false;
+            dgvUsers.ClearSelection();
+            txtUsername.Focus();
         }
 
+        private bool ValidateInput(out User_tour user, bool isAdding = false)
+        {
+            user = null;
+            List<string> errors = new List<string>();
+
+            // Lấy dữ liệu
+            string username = txtUsername.Text.Trim();
+            string fullName = txtFullName.Text.Trim();
+            string email = txtEmail.Text.Trim();
+            string phoneStr = txtPhone.Text.Trim();
+            int? phone = null;
+
+            // Kiểm tra
+            if (isAdding && string.IsNullOrWhiteSpace(username))
+            {
+                errors.Add("Tên đăng nhập không được để trống.");
+            }
+            if (string.IsNullOrWhiteSpace(fullName))
+            {
+                errors.Add("Họ và tên không được để trống.");
+            }
+            if (string.IsNullOrWhiteSpace(email)) // || !userBUS.IsValidEmail(email))
+            {
+                errors.Add("Email không hợp lệ.");
+            }
+            if (!string.IsNullOrEmpty(phoneStr))
+            {
+                if (int.TryParse(phoneStr, out int p))
+                {
+                    phone = p;
+                }
+                else
+                {
+                    errors.Add("Số điện thoại phải là dạng số.");
+                }
+            }
+
+            if (errors.Any())
+            {
+                MessageBox.Show("Vui lòng kiểm tra lại thông tin:\n- " + string.Join("\n- ", errors),
+                                "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            // Gán dữ liệu
+            user = new User_tour
+            {
+                ID_user = txtUserID.Text.Trim(), // Sẽ bị bỏ qua khi Add
+                Username = username,
+                Full_name = fullName,
+                Email = email,
+                Phone = phone,
+                IsAdmin = chkIsAdmin.Checked
+            };
+            return true;
+        }
+
+
+        // --- CÁC SỰ KIỆN NÚT MỚI ---
+
+        private void btnClearForm_Click(object sender, EventArgs e)
+        {
+            ClearForm();
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            if (!ValidateInput(out User_tour newUser, isAdding: true))
+            {
+                return;
+            }
+
+            // Lấy mật khẩu mặc định (ví dụ: 123456)
+            string defaultPassword = "123456"; // Hoặc có thể hiện 1 InputBox yêu cầu admin nhập
+            if (MessageBox.Show($"Bạn có chắc chắn muốn tạo user '{newUser.Username}' với mật khẩu mặc định là '{defaultPassword}' không?",
+                                "Xác nhận tạo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+            {
+                return;
+            }
+
+            try
+            {
+                var createdUser = userBUS.AdminCreateUser(newUser, defaultPassword);
+                if (createdUser != null)
+                {
+                    MessageBox.Show("Tạo user thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadAllUsers(); // Tải lại danh sách
+                    ClearForm();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Tạo user thất bại:\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            if (dgvUsers.CurrentRow == null) return; // Đã được kiểm tra bởi btnUpdate.Enabled
+
+            if (!ValidateInput(out User_tour updatedUser, isAdding: false))
+            {
+                return;
+            }
+
+            try
+            {
+                bool success = userBUS.AdminUpdateUser(updatedUser);
+                if (success)
+                {
+                    MessageBox.Show("Cập nhật user thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadAllUsers(); // Tải lại danh sách
+                    ClearForm();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Cập nhật user thất bại:\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
 
         // Sự kiện click nút "Xóa User"
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (dgvUsers.CurrentRow != null && dgvUsers.CurrentRow.DataBoundItem is User_tour selectedUser)
             {
-                // Thêm kiểm tra không cho xóa chính mình (nếu cần)
-                // if (selectedUser.ID_user == _adminLoggedInId) { ... return; }
-
                 if (MessageBox.Show($"Bạn có chắc chắn muốn xóa người dùng '{selectedUser.Username}' ({selectedUser.Full_name}) không? \nHành động này không thể hoàn tác!",
                                     "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                 {
@@ -147,9 +292,8 @@ namespace QuanLyTourDuLich.GUI
                         if (userBUS.DeleteUser(selectedUser.ID_user))
                         {
                             MessageBox.Show("Xóa người dùng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            LoadUsers(); // Tải lại
+                            LoadAllUsers(); // Tải lại
                         }
-                        // BUS sẽ ném Exception nếu có lỗi (vd: ràng buộc booking)
                     }
                     catch (InvalidOperationException ioEx) // Bắt lỗi nghiệp vụ cụ thể (vd: còn booking)
                     {
@@ -170,14 +314,29 @@ namespace QuanLyTourDuLich.GUI
         // Sự kiện click nút "Tìm" (Chưa làm)
         private void btnSearch_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Chức năng tìm kiếm chưa được cài đặt.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            string keyword = txtSearch.Text.Trim();
+            if (string.IsNullOrEmpty(keyword))
+            {
+                MessageBox.Show("Vui lòng nhập từ khóa để tìm kiếm.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            try
+            {
+                var searchResults = userBUS.SearchUsers(keyword);
+                LoadUsers(searchResults); // Tải kết quả
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi tìm kiếm: " + ex.Message, "Lỗi hệ thống", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         // Sự kiện click nút "Tải lại"
         private void btnLoadAll_Click(object sender, EventArgs e)
         {
             txtSearch.Clear();
-            LoadUsers(); // Tải lại tất cả
+            LoadAllUsers(); // Tải lại tất cả
         }
 
     }

@@ -37,10 +37,12 @@ namespace QuanLyTourDuLich.DAL.Models
         public string ImageUrl { get; set; }
 
         public int DestinationID { get; set; }
+        public bool IsActive { get; set; }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Bookings> Bookings { get; set; }
 
         public virtual Destinations Destinations { get; set; }
+     
     }
 }

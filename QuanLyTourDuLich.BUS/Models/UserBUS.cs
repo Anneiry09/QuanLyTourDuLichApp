@@ -78,6 +78,94 @@ namespace QuanLyTourDuLich.BUS
             }
         }
 
+
+        public User_tour AdminCreateUser(User_tour user, string defaultPassword)
+        {
+            // Validate đầu vào
+            if (user == null || string.IsNullOrWhiteSpace(user.Username) ||
+                string.IsNullOrWhiteSpace(user.Full_name) || string.IsNullOrWhiteSpace(user.Email) ||
+                string.IsNullOrWhiteSpace(defaultPassword) || defaultPassword.Length < 6)
+            {
+                throw new ArgumentException("Thông tin user hoặc mật khẩu mặc định không hợp lệ.");
+            }
+
+            // Kiểm tra trùng lặp
+            if (db.User_tour.Any(u => u.Username == user.Username))
+            {
+                throw new InvalidOperationException("Tên đăng nhập đã tồn tại.");
+            }
+            if (db.User_tour.Any(u => u.Email == user.Email))
+            {
+                throw new InvalidOperationException("Email đã tồn tại.");
+            }
+
+            try
+            {
+                // Tạo user mới
+                user.ID_user = GenerateNewUserID(); // Dùng hàm tạo ID của bạn
+                user.Pass_word = System.Web.Helpers.Crypto.HashPassword(defaultPassword); // Hash mật khẩu
+                // Các trường khác (FullName, Email, Phone, IsAdmin) đã được gán từ form
+
+                db.User_tour.Add(user);
+                db.SaveChanges();
+                return user; // Trả về user đã tạo
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Lỗi Admin tạo user: " + ex.Message);
+                throw new Exception("Đã xảy ra lỗi trong quá trình tạo user.", ex);
+            }
+        }
+
+        // --- HÀM MỚI: Admin cập nhật User ---
+        public bool AdminUpdateUser(User_tour userToUpdate)
+        {
+            if (userToUpdate == null || string.IsNullOrWhiteSpace(userToUpdate.ID_user))
+            {
+                throw new ArgumentException("Thiếu thông tin user để cập nhật.");
+            }
+
+            try
+            {
+                var user = db.User_tour.Find(userToUpdate.ID_user);
+                if (user == null)
+                {
+                    throw new InvalidOperationException("Không tìm thấy user để cập nhật.");
+                }
+
+                // Kiểm tra email trùng lặp (nếu email bị thay đổi)
+                if (user.Email != userToUpdate.Email &&
+                    db.User_tour.Any(u => u.Email == userToUpdate.Email && u.ID_user != userToUpdate.ID_user))
+                {
+                    throw new InvalidOperationException("Email mới đã được sử dụng bởi tài khoản khác.");
+                }
+
+                // Cập nhật các trường
+                user.Full_name = userToUpdate.Full_name;
+                user.Email = userToUpdate.Email;
+                user.Phone = userToUpdate.Phone;
+                user.IsAdmin = userToUpdate.IsAdmin;
+
+                // Đánh dấu là đã sửa
+                db.Entry(user).State = EntityState.Modified;
+
+                // Ngăn không cho các trường này bị update
+                db.Entry(user).Property(u => u.Pass_word).IsModified = false;
+                db.Entry(user).Property(u => u.Username).IsModified = false;
+                db.Entry(user).Property(u => u.ResetPasswordToken).IsModified = false;
+                db.Entry(user).Property(u => u.ResetPasswordTokenExpiry).IsModified = false;
+
+                db.SaveChanges();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Lỗi Admin cập nhật user: " + ex.Message);
+                // Ném lại lỗi để form có thể bắt
+                throw;
+            }
+        }
+
         private string GenerateNewUserID()
         {
             var lastUser = db.User_tour
@@ -294,6 +382,25 @@ namespace QuanLyTourDuLich.BUS
         public List<User_tour> GetAllUsers()
         {
             return db.User_tour.OrderBy(u => u.Username).ToList();
+        }
+
+        // --- HÀM MỚI ĐỂ TÌM KIẾM USER ---
+        public List<User_tour> SearchUsers(string keyword)
+        {
+            if (string.IsNullOrWhiteSpace(keyword))
+            {
+                return GetAllUsers(); // Trả về tất cả nếu keyword rỗng
+            }
+
+            string keywordLower = keyword.ToLower();
+
+            // Tìm kiếm trên nhiều trường
+            return db.User_tour.Where(u =>
+                u.ID_user.Contains(keyword) || // 1. Tìm theo ID
+                u.Username.ToLower().Contains(keywordLower) || // 2. Tìm theo Username
+                u.Full_name.ToLower().Contains(keywordLower) || // 3. Tìm theo Họ tên
+                u.Email.ToLower().Contains(keywordLower) // 4. Tìm theo Email
+            ).OrderBy(u => u.Username).ToList();
         }
 
         public bool DeleteUser(string userId)

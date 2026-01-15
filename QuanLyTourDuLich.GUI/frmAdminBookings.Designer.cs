@@ -21,18 +21,16 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges21 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges22 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges25 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges26 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges21 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges22 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges23 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges24 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
@@ -41,8 +39,14 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             guna2BorderlessForm1 = new Guna.UI2.WinForms.Guna2BorderlessForm(components);
             guna2ShadowForm1 = new Guna.UI2.WinForms.Guna2ShadowForm(components);
             dgvBookings = new Guna.UI2.WinForms.Guna2DataGridView();
@@ -61,6 +65,8 @@
             txtBookingID = new Guna.UI2.WinForms.Guna2TextBox();
             lblBookingID = new Label();
             guna2ControlBox1 = new Guna.UI2.WinForms.Guna2ControlBox();
+            guna2ControlBox2 = new Guna.UI2.WinForms.Guna2ControlBox();
+            guna2ControlBox3 = new Guna.UI2.WinForms.Guna2ControlBox();
             ((System.ComponentModel.ISupportInitialize)dgvBookings).BeginInit();
             grpSearch.SuspendLayout();
             grpDetails.SuspendLayout();
@@ -141,17 +147,18 @@
             grpSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             grpSearch.BorderColor = Color.Gainsboro;
             grpSearch.BorderRadius = 8;
+            grpSearch.Controls.Add(guna2ControlBox3);
             grpSearch.Controls.Add(btnLoadAll);
             grpSearch.Controls.Add(btnSearch);
             grpSearch.Controls.Add(txtSearch);
             grpSearch.CustomBorderColor = Color.FromArgb(241, 245, 249);
-            grpSearch.CustomizableEdges = customizableEdges21;
+            grpSearch.CustomizableEdges = customizableEdges25;
             grpSearch.Font = new Font("Segoe UI", 9F);
             grpSearch.ForeColor = Color.FromArgb(71, 85, 105);
             grpSearch.Location = new Point(15, 15);
             grpSearch.Margin = new Padding(4, 3, 4, 3);
             grpSearch.Name = "grpSearch";
-            grpSearch.ShadowDecoration.CustomizableEdges = customizableEdges22;
+            grpSearch.ShadowDecoration.CustomizableEdges = customizableEdges26;
             grpSearch.Size = new Size(1116, 93);
             grpSearch.TabIndex = 0;
             grpSearch.Text = "Tìm kiếm Booking (theo Tên User hoặc Tên Tour)";
@@ -163,7 +170,7 @@
             btnLoadAll.BorderColor = Color.FromArgb(209, 213, 219);
             btnLoadAll.BorderRadius = 6;
             btnLoadAll.BorderThickness = 1;
-            btnLoadAll.CustomizableEdges = customizableEdges15;
+            btnLoadAll.CustomizableEdges = customizableEdges19;
             btnLoadAll.FillColor = Color.WhiteSmoke;
             btnLoadAll.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             btnLoadAll.ForeColor = Color.FromArgb(55, 65, 81);
@@ -171,7 +178,7 @@
             btnLoadAll.Location = new Point(1000, 53);
             btnLoadAll.Margin = new Padding(4, 3, 4, 3);
             btnLoadAll.Name = "btnLoadAll";
-            btnLoadAll.ShadowDecoration.CustomizableEdges = customizableEdges16;
+            btnLoadAll.ShadowDecoration.CustomizableEdges = customizableEdges20;
             btnLoadAll.Size = new Size(103, 37);
             btnLoadAll.TabIndex = 2;
             btnLoadAll.Text = "Tải Lại";
@@ -182,8 +189,7 @@
             btnSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnSearch.Animated = true;
             btnSearch.BorderRadius = 6;
-            btnSearch.CustomizableEdges = customizableEdges17;
-            btnSearch.Enabled = false;
+            btnSearch.CustomizableEdges = customizableEdges21;
             btnSearch.FillColor = Color.FromArgb(6, 182, 212);
             btnSearch.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             btnSearch.ForeColor = Color.White;
@@ -191,7 +197,7 @@
             btnSearch.Location = new Point(884, 53);
             btnSearch.Margin = new Padding(4, 3, 4, 3);
             btnSearch.Name = "btnSearch";
-            btnSearch.ShadowDecoration.CustomizableEdges = customizableEdges18;
+            btnSearch.ShadowDecoration.CustomizableEdges = customizableEdges22;
             btnSearch.Size = new Size(103, 37);
             btnSearch.TabIndex = 1;
             btnSearch.Text = "Tìm";
@@ -204,18 +210,17 @@
             txtSearch.BorderColor = Color.Gainsboro;
             txtSearch.BorderRadius = 6;
             txtSearch.Cursor = Cursors.IBeam;
-            txtSearch.CustomizableEdges = customizableEdges19;
+            txtSearch.CustomizableEdges = customizableEdges23;
             txtSearch.DefaultText = "";
-            txtSearch.Enabled = false;
             txtSearch.FocusedState.BorderColor = Color.FromArgb(6, 182, 212);
             txtSearch.Font = new Font("Segoe UI", 9F);
             txtSearch.HoverState.BorderColor = Color.FromArgb(14, 165, 233);
             txtSearch.Location = new Point(15, 50);
             txtSearch.Margin = new Padding(4, 3, 4, 3);
             txtSearch.Name = "txtSearch";
-            txtSearch.PlaceholderText = "Nhập tên user hoặc tên tour... (Chức năng tìm kiếm chưa hoạt động)";
+            txtSearch.PlaceholderText = "Nhập Booking ID, tên user hoặc tên tour...";
             txtSearch.SelectedText = "";
-            txtSearch.ShadowDecoration.CustomizableEdges = customizableEdges20;
+            txtSearch.ShadowDecoration.CustomizableEdges = customizableEdges24;
             txtSearch.Size = new Size(862, 37);
             txtSearch.TabIndex = 0;
             // 
@@ -234,14 +239,14 @@
             grpDetails.Controls.Add(txtBookingID);
             grpDetails.Controls.Add(lblBookingID);
             grpDetails.CustomBorderColor = Color.FromArgb(241, 245, 249);
-            grpDetails.CustomizableEdges = customizableEdges13;
+            grpDetails.CustomizableEdges = customizableEdges15;
             grpDetails.Font = new Font("Segoe UI", 9F);
             grpDetails.ForeColor = Color.FromArgb(71, 85, 105);
             grpDetails.Location = new Point(2, 470);
             grpDetails.Margin = new Padding(4, 3, 4, 3);
             grpDetails.Name = "grpDetails";
             grpDetails.Padding = new Padding(4, 46, 4, 3);
-            grpDetails.ShadowDecoration.CustomizableEdges = customizableEdges14;
+            grpDetails.ShadowDecoration.CustomizableEdges = customizableEdges16;
             grpDetails.Size = new Size(1143, 187);
             grpDetails.TabIndex = 2;
             grpDetails.Text = "Chi tiết Booking";
@@ -251,7 +256,7 @@
             btnUpdateStatus.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnUpdateStatus.Animated = true;
             btnUpdateStatus.BorderRadius = 6;
-            btnUpdateStatus.CustomizableEdges = customizableEdges3;
+            btnUpdateStatus.CustomizableEdges = customizableEdges5;
             btnUpdateStatus.Enabled = false;
             btnUpdateStatus.FillColor = Color.FromArgb(245, 158, 11);
             btnUpdateStatus.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
@@ -260,7 +265,7 @@
             btnUpdateStatus.Location = new Point(927, 120);
             btnUpdateStatus.Margin = new Padding(4, 3, 4, 3);
             btnUpdateStatus.Name = "btnUpdateStatus";
-            btnUpdateStatus.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            btnUpdateStatus.ShadowDecoration.CustomizableEdges = customizableEdges6;
             btnUpdateStatus.Size = new Size(170, 40);
             btnUpdateStatus.TabIndex = 8;
             btnUpdateStatus.Text = "Cập nhật trạng thái";
@@ -272,7 +277,7 @@
             cmbStatus.BackColor = Color.Transparent;
             cmbStatus.BorderColor = Color.Silver;
             cmbStatus.BorderRadius = 6;
-            cmbStatus.CustomizableEdges = customizableEdges5;
+            cmbStatus.CustomizableEdges = customizableEdges7;
             cmbStatus.DrawMode = DrawMode.OwnerDrawFixed;
             cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbStatus.Enabled = false;
@@ -284,7 +289,7 @@
             cmbStatus.Location = new Point(673, 124);
             cmbStatus.Margin = new Padding(4, 3, 4, 3);
             cmbStatus.Name = "cmbStatus";
-            cmbStatus.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            cmbStatus.ShadowDecoration.CustomizableEdges = customizableEdges8;
             cmbStatus.Size = new Size(234, 36);
             cmbStatus.TabIndex = 7;
             // 
@@ -309,7 +314,7 @@
             txtTourName.BorderColor = Color.Silver;
             txtTourName.BorderRadius = 6;
             txtTourName.Cursor = Cursors.IBeam;
-            txtTourName.CustomizableEdges = customizableEdges7;
+            txtTourName.CustomizableEdges = customizableEdges9;
             txtTourName.DefaultText = "";
             txtTourName.FillColor = Color.WhiteSmoke;
             txtTourName.FocusedState.BorderColor = Color.FromArgb(6, 182, 212);
@@ -321,7 +326,7 @@
             txtTourName.PlaceholderText = "";
             txtTourName.ReadOnly = true;
             txtTourName.SelectedText = "";
-            txtTourName.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            txtTourName.ShadowDecoration.CustomizableEdges = customizableEdges10;
             txtTourName.Size = new Size(719, 42);
             txtTourName.TabIndex = 3;
             // 
@@ -344,7 +349,7 @@
             txtUserFullName.BorderColor = Color.Silver;
             txtUserFullName.BorderRadius = 6;
             txtUserFullName.Cursor = Cursors.IBeam;
-            txtUserFullName.CustomizableEdges = customizableEdges9;
+            txtUserFullName.CustomizableEdges = customizableEdges11;
             txtUserFullName.DefaultText = "";
             txtUserFullName.FillColor = Color.WhiteSmoke;
             txtUserFullName.FocusedState.BorderColor = Color.FromArgb(6, 182, 212);
@@ -356,7 +361,7 @@
             txtUserFullName.PlaceholderText = "";
             txtUserFullName.ReadOnly = true;
             txtUserFullName.SelectedText = "";
-            txtUserFullName.ShadowDecoration.CustomizableEdges = customizableEdges10;
+            txtUserFullName.ShadowDecoration.CustomizableEdges = customizableEdges12;
             txtUserFullName.Size = new Size(408, 42);
             txtUserFullName.TabIndex = 5;
             // 
@@ -379,7 +384,7 @@
             txtBookingID.BorderColor = Color.Silver;
             txtBookingID.BorderRadius = 6;
             txtBookingID.Cursor = Cursors.IBeam;
-            txtBookingID.CustomizableEdges = customizableEdges11;
+            txtBookingID.CustomizableEdges = customizableEdges13;
             txtBookingID.DefaultText = "";
             txtBookingID.FillColor = Color.WhiteSmoke;
             txtBookingID.FocusedState.BorderColor = Color.FromArgb(6, 182, 212);
@@ -391,7 +396,7 @@
             txtBookingID.PlaceholderText = "";
             txtBookingID.ReadOnly = true;
             txtBookingID.SelectedText = "";
-            txtBookingID.ShadowDecoration.CustomizableEdges = customizableEdges12;
+            txtBookingID.ShadowDecoration.CustomizableEdges = customizableEdges14;
             txtBookingID.Size = new Size(117, 42);
             txtBookingID.TabIndex = 1;
             // 
@@ -410,15 +415,44 @@
             // guna2ControlBox1
             // 
             guna2ControlBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            guna2ControlBox1.CustomizableEdges = customizableEdges1;
+            guna2ControlBox1.CustomizableEdges = customizableEdges3;
             guna2ControlBox1.FillColor = Color.Transparent;
             guna2ControlBox1.IconColor = Color.Gray;
             guna2ControlBox1.Location = new Point(1093, 3);
             guna2ControlBox1.Margin = new Padding(4, 3, 4, 3);
             guna2ControlBox1.Name = "guna2ControlBox1";
-            guna2ControlBox1.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            guna2ControlBox1.ShadowDecoration.CustomizableEdges = customizableEdges4;
             guna2ControlBox1.Size = new Size(52, 33);
             guna2ControlBox1.TabIndex = 3;
+            // 
+            // guna2ControlBox2
+            // 
+            guna2ControlBox2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            guna2ControlBox2.ControlBoxType = Guna.UI2.WinForms.Enums.ControlBoxType.MaximizeBox;
+            guna2ControlBox2.CustomizableEdges = customizableEdges1;
+            guna2ControlBox2.FillColor = Color.Transparent;
+            guna2ControlBox2.IconColor = Color.Gray;
+            guna2ControlBox2.Location = new Point(1047, 3);
+            guna2ControlBox2.Margin = new Padding(4, 3, 4, 3);
+            guna2ControlBox2.Name = "guna2ControlBox2";
+            guna2ControlBox2.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            guna2ControlBox2.Size = new Size(52, 33);
+            guna2ControlBox2.TabIndex = 3;
+            // 
+            // guna2ControlBox3
+            // 
+            guna2ControlBox3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            guna2ControlBox3.ControlBoxType = Guna.UI2.WinForms.Enums.ControlBoxType.MinimizeBox;
+            guna2ControlBox3.CustomizableEdges = customizableEdges17;
+            guna2ControlBox3.FillColor = Color.Transparent;
+            guna2ControlBox3.IconColor = Color.Gray;
+            guna2ControlBox3.Location = new Point(972, -12);
+            guna2ControlBox3.Margin = new Padding(4, 3, 4, 3);
+            guna2ControlBox3.Name = "guna2ControlBox3";
+            guna2ControlBox3.ShadowDecoration.CustomizableEdges = customizableEdges18;
+            guna2ControlBox3.Size = new Size(52, 33);
+            guna2ControlBox3.TabIndex = 3;
+            guna2ControlBox3.Click += guna2ControlBox3_Click;
             // 
             // frmAdminBookings
             // 
@@ -426,6 +460,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(244, 247, 251);
             ClientSize = new Size(1146, 658);
+            Controls.Add(guna2ControlBox2);
             Controls.Add(guna2ControlBox1);
             Controls.Add(grpDetails);
             Controls.Add(grpSearch);
@@ -465,5 +500,7 @@
         private Guna.UI2.WinForms.Guna2Button btnUpdateStatus;
         private Guna.UI2.WinForms.Guna2ComboBox cmbStatus;
         private System.Windows.Forms.Label lblStatus;
+        private Guna.UI2.WinForms.Guna2ControlBox guna2ControlBox2;
+        private Guna.UI2.WinForms.Guna2ControlBox guna2ControlBox3;
     }
 }

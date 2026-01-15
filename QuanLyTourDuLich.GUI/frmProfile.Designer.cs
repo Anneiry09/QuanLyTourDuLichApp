@@ -29,6 +29,10 @@
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges31 = new Guna.UI2.WinForms.Suite.CustomizableEdges(); // ControlBox
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges32 = new Guna.UI2.WinForms.Suite.CustomizableEdges(); // ControlBox
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges33 = new Guna.UI2.WinForms.Suite.CustomizableEdges(); // ControlBox
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges34 = new Guna.UI2.WinForms.Suite.CustomizableEdges(); // ControlBox
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
@@ -60,10 +64,14 @@
             lblTotalSpendingText = new Label();
             dgvBookingHistory = new Guna.UI2.WinForms.Guna2DataGridView();
             colTourName = new DataGridViewTextBoxColumn();
+  
             colBookingDate = new DataGridViewTextBoxColumn();
             colNumPeople = new DataGridViewTextBoxColumn();
             colTotalPrice = new DataGridViewTextBoxColumn();
             colStatus = new DataGridViewTextBoxColumn();
+            colRatingStatus = new DataGridViewTextBoxColumn(); // CỘT MỚI
+
+
             guna2ControlBox1 = new Guna.UI2.WinForms.Guna2ControlBox();
             btnClose = new Guna.UI2.WinForms.Guna2Button();
             grpChangePassword = new Guna.UI2.WinForms.Guna2GroupBox();
@@ -86,6 +94,9 @@
             lblFullName = new Label();
             lblTitle = new Label();
             guna2ShadowForm1 = new Guna.UI2.WinForms.Guna2ShadowForm(components);
+            guna2DragControl1 = new Guna.UI2.WinForms.Guna2DragControl(components); // Thêm khai báo
+            guna2ControlBox2 = new Guna.UI2.WinForms.Guna2ControlBox(); // Thêm khai báo
+            guna2ControlBox3 = new Guna.UI2.WinForms.Guna2ControlBox(); // Thêm khai báo
             guna2Panel1.SuspendLayout();
             grpBookingHistory.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvBookingHistory).BeginInit();
@@ -104,6 +115,8 @@
             guna2Panel1.BackColor = Color.FromArgb(244, 247, 251);
             guna2Panel1.BorderColor = Color.Gainsboro;
             guna2Panel1.BorderThickness = 1;
+            guna2Panel1.Controls.Add(guna2ControlBox3); // THÊM MỚI
+            guna2Panel1.Controls.Add(guna2ControlBox2); // THÊM MỚI
             guna2Panel1.Controls.Add(grpBookingHistory);
             guna2Panel1.Controls.Add(guna2ControlBox1);
             guna2Panel1.Controls.Add(btnClose);
@@ -118,6 +131,27 @@
             guna2Panel1.ShadowDecoration.CustomizableEdges = customizableEdges30;
             guna2Panel1.Size = new Size(875, 900);
             guna2Panel1.TabIndex = 0;
+
+            // 
+            // btnRateSelectedTour
+            // 
+            this.btnRateSelectedTour = new Guna.UI2.WinForms.Guna2Button();
+            this.btnRateSelectedTour.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnRateSelectedTour.Animated = true;
+            this.btnRateSelectedTour.BorderRadius = 6;
+            this.btnRateSelectedTour.CustomizableEdges = customizableEdges5; // Giả sử customizableEdges5 đã tồn tại
+            this.btnRateSelectedTour.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(6)))), ((int)(((byte)(182)))), ((int)(((byte)(212)))));
+            this.btnRateSelectedTour.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
+            this.btnRateSelectedTour.ForeColor = System.Drawing.Color.White;
+            this.btnRateSelectedTour.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(165)))), ((int)(((byte)(233)))));
+            this.btnRateSelectedTour.Location = new System.Drawing.Point(18, 214);
+            this.btnRateSelectedTour.Name = "btnRateSelectedTour";
+            this.btnRateSelectedTour.ShadowDecoration.CustomizableEdges = customizableEdges6; // Giả sử customizableEdges6 đã tồn tại
+            this.btnRateSelectedTour.Size = new System.Drawing.Size(180, 30);
+            this.btnRateSelectedTour.TabIndex = 3;
+            this.btnRateSelectedTour.Text = "Đánh giá tour đã chọn";
+            this.btnRateSelectedTour.Enabled = false; // <<< Tắt nút lúc đầu
+            this.btnRateSelectedTour.Click += new System.EventHandler(this.btnRateSelectedTour_Click);
             // 
             // grpBookingHistory
             // 
@@ -127,6 +161,7 @@
             grpBookingHistory.Controls.Add(lblTotalSpendingValue);
             grpBookingHistory.Controls.Add(lblTotalSpendingText);
             grpBookingHistory.Controls.Add(dgvBookingHistory);
+            grpBookingHistory.Controls.Add(this.btnRateSelectedTour);// THÊM NÚT ĐÁNH GIÁ
             grpBookingHistory.CustomBorderColor = Color.FromArgb(241, 245, 249);
             grpBookingHistory.CustomizableEdges = customizableEdges1;
             grpBookingHistory.Font = new Font("Segoe UI", 9F);
@@ -189,7 +224,7 @@
             dgvBookingHistory.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvBookingHistory.ColumnHeadersHeight = 35;
             dgvBookingHistory.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dgvBookingHistory.Columns.AddRange(new DataGridViewColumn[] { colTourName, colBookingDate, colNumPeople, colTotalPrice, colStatus });
+            dgvBookingHistory.Columns.AddRange(new DataGridViewColumn[] { colTourName, colBookingDate, colNumPeople, colTotalPrice, colStatus, colRatingStatus });
             dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle5.BackColor = Color.White;
             dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
@@ -270,12 +305,25 @@
             colStatus.HeaderText = "Trạng thái";
             colStatus.Name = "colStatus";
             colStatus.ReadOnly = true;
+            // --- *** SỬA LẠI CỘT NÀY THÀNH DẠNG TEXT *** ---
+            // 
+            // colRate (đổi tên thành colRatingStatus)
+            this.colRatingStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colRatingStatus.DataPropertyName = "RatingStatus"; // <<< Trỏ vào thuộc tính mới
+            this.colRatingStatus.HeaderText = "Trạng thái";
+            this.colRatingStatus.Name = "colRatingStatus";
+            this.colRatingStatus.ReadOnly = true;
+            this.colRatingStatus.Width = 120;
+            // ---------------------------------
+            // 
             // 
             // guna2ControlBox1
             // 
             guna2ControlBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             guna2ControlBox1.CustomizableEdges = customizableEdges3;
             guna2ControlBox1.FillColor = Color.Transparent;
+            guna2ControlBox1.HoverState.FillColor = Color.FromArgb(239, 68, 68); // THÊM MỚI
+            guna2ControlBox1.HoverState.IconColor = Color.White; // THÊM MỚI
             guna2ControlBox1.IconColor = Color.Gray;
             guna2ControlBox1.Location = new Point(819, 3);
             guna2ControlBox1.Margin = new Padding(4, 3, 4, 3);
@@ -638,6 +686,41 @@
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Thông tin cá nhân";
             // 
+            // guna2DragControl1
+            // 
+            guna2DragControl1.DockIndicatorTransparencyValue = 0.6D;
+            guna2DragControl1.TargetControl = guna2Panel1;
+            guna2DragControl1.TransparentWhileDrag = true;
+            guna2DragControl1.UseTransparentDrag = true;
+            // 
+            // guna2ControlBox2
+            // 
+            guna2ControlBox2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            guna2ControlBox2.ControlBoxType = Guna.UI2.WinForms.Enums.ControlBoxType.MaximizeBox;
+            guna2ControlBox2.CustomizableEdges = customizableEdges31;
+            guna2ControlBox2.FillColor = Color.Transparent;
+            guna2ControlBox2.IconColor = Color.Gray;
+            guna2ControlBox2.Location = new Point(767, 3);
+            guna2ControlBox2.Margin = new Padding(4, 3, 4, 3);
+            guna2ControlBox2.Name = "guna2ControlBox2";
+            guna2ControlBox2.ShadowDecoration.CustomizableEdges = customizableEdges32;
+            guna2ControlBox2.Size = new Size(52, 33);
+            guna2ControlBox2.TabIndex = 6;
+            // 
+            // guna2ControlBox3
+            // 
+            guna2ControlBox3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            guna2ControlBox3.ControlBoxType = Guna.UI2.WinForms.Enums.ControlBoxType.MinimizeBox;
+            guna2ControlBox3.CustomizableEdges = customizableEdges33;
+            guna2ControlBox3.FillColor = Color.Transparent;
+            guna2ControlBox3.IconColor = Color.Gray;
+            guna2ControlBox3.Location = new Point(715, 3);
+            guna2ControlBox3.Margin = new Padding(4, 3, 4, 3);
+            guna2ControlBox3.Name = "guna2ControlBox3";
+            guna2ControlBox3.ShadowDecoration.CustomizableEdges = customizableEdges34;
+            guna2ControlBox3.Size = new Size(52, 33);
+            guna2ControlBox3.TabIndex = 7;
+            // 
             // frmProfile
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -650,6 +733,9 @@
             StartPosition = FormStartPosition.CenterParent;
             Text = "Trang cá nhân";
             Load += frmProfile_Load;
+        //
+        //
+        //
             guna2Panel1.ResumeLayout(false);
             guna2Panel1.PerformLayout();
             grpBookingHistory.ResumeLayout(false);
@@ -660,14 +746,6 @@
             grpUserInfo.ResumeLayout(false);
             grpUserInfo.PerformLayout();
             ResumeLayout(false);
-
-
-            //điều khiển cửa sổ
-            this.guna2DragControl1 = new Guna.UI2.WinForms.Guna2DragControl(this.components);
-            this.guna2DragControl1.DockIndicatorTransparencyValue = 0.6D;
-            this.guna2DragControl1.TargetControl = this.guna2Panel1; // HOẶC this.grpSearch
-            this.guna2DragControl1.TransparentWhileDrag = true;
-            this.guna2DragControl1.UseTransparentDrag = true;
 
         }
 
@@ -707,5 +785,9 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colNumPeople;
         private System.Windows.Forms.DataGridViewTextBoxColumn colTotalPrice;
         private System.Windows.Forms.DataGridViewTextBoxColumn colStatus;
+        private Guna.UI2.WinForms.Guna2ControlBox guna2ControlBox3; // THÊM MỚI
+        private Guna.UI2.WinForms.Guna2ControlBox guna2ControlBox2; // THÊM MỚI
+        private System.Windows.Forms.DataGridViewTextBoxColumn colRatingStatus; // <<< THAY BẰNG DÒNG NÀY
+        private Guna.UI2.WinForms.Guna2Button btnRateSelectedTour; // <<< THÊM DÒNG NÀY
     }
 }

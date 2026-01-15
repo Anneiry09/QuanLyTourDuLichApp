@@ -24,7 +24,7 @@ namespace QuanLyTourDuLich.GUI
             string email = txtEmail.Text.Trim();
 
             // Validate email cơ bản
-            if (string.IsNullOrWhiteSpace(email)) // || !userBUS.IsValidEmail(email)) // Bỏ comment nếu có hàm IsValidEmail
+            if (string.IsNullOrWhiteSpace(email)) 
             {
                 MessageBox.Show("Vui lòng nhập địa chỉ email hợp lệ.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;

@@ -9,9 +9,6 @@ namespace QuanLyTourDuLich.GUI
     public partial class TourCardControl : UserControl
     {
         private Tours currentTour; // Lưu trữ thông tin tour
-
-        // Event để thông báo khi nút "Xem chi tiết" được bấm
-        // Sửa đổi EventArgs để gửi cả đối tượng Tour
         public event EventHandler<TourEventArgs> DetailsButtonClicked;
 
         public TourCardControl()
@@ -34,9 +31,6 @@ namespace QuanLyTourDuLich.GUI
             LoadTourImage(tour.ImageUrl);
         }
 
-        /// <summary>
-        /// Tải ảnh từ file một cách an toàn, dựa trên đường dẫn tương đối từ DB.
-        /// </summary>
         private Image LoadImageFromFile(string relativeImagePath)
         {
             // Mặc định trả về null nếu không có đường dẫn
@@ -53,12 +47,6 @@ namespace QuanLyTourDuLich.GUI
 
                 // Chuẩn hóa đường dẫn tương đối từ DB (loại bỏ ~, đổi / thành \)
                 string normalizedPath = relativeImagePath.Replace("~/", "").Replace('/', Path.DirectorySeparatorChar);
-
-                // Kết hợp đường dẫn (đi lên 2 cấp từ bin/Debug để đến thư mục project, rồi vào thư mục Images)
-                // string fullPath = Path.Combine(basePath, "..\\..\\", normalizedPath); // Cách này có thể không ổn định khi deploy
-
-                // *** CÁCH TỐT HƠN: Giả định thư mục Images được copy vào thư mục Output ***
-                // (Nhờ cài đặt "Copy to Output Directory = Copy if newer")
                 string fullPath = Path.Combine(basePath, normalizedPath);
 
 
@@ -85,9 +73,6 @@ namespace QuanLyTourDuLich.GUI
             }
         }
 
-        /// <summary>
-        /// Tạo ảnh placeholder với text thông báo.
-        /// </summary>
         private Image CreatePlaceholderImage(string message)
         {
             Bitmap bmp = new Bitmap(picTourImage.Width > 0 ? picTourImage.Width : 200,
@@ -108,15 +93,10 @@ namespace QuanLyTourDuLich.GUI
             return bmp;
         }
 
-
-        /// <summary>
-        /// Hàm gọi LoadImageFromFile và gán vào PictureBox
-        /// </summary>
         private void LoadTourImage(string imageUrl)
         {
             picTourImage.Image = LoadImageFromFile(imageUrl);
         }
-
 
         // Khi nút Xem chi tiết được bấm, kích hoạt Event
         private void btnDetails_Click(object sender, EventArgs e)

@@ -2,7 +2,7 @@
 using QuanLyTourDuLich.DAL.Models;
 using System;
 using System.Collections.Generic;
-using System.Web; // Cần cho HttpUtility (Add Reference System.Web)
+using System.Web; 
 using System.Windows.Forms;
 using System.Drawing;
 using System.IO;
@@ -22,10 +22,14 @@ namespace QuanLyTourDuLich.GUI
         private Bookings _pendingBooking = null;
 
         // --- Thông tin ngân hàng của Admin (Bạn PHẢI thay đổi) ---
-        private const string BANK_ID = "970418"; // BIN của Vietcombank
-        private const string ACCOUNT_NO = "1023456789"; // STK của bạn
-        private const string ACCOUNT_NAME = "NGUYEN LE NGUYEN QUAN"; // Tên chủ TK
+        private const string BANK_ID = "970422"; // BIN của MBBank
+        private const string ACCOUNT_NO = "0359228018"; // STK của bạn
+        private const string ACCOUNT_NAME = "NGUYEN DANG AN"; // Tên chủ TK
         // --------------------------------------------------------
+
+        // --- BIẾN MỚI CHO TIMER ---
+        private int remainingSeconds = 900; // 15 phút (15 * 60)
+        private bool isPaymentConfirmedOrCancelled = false; // Flag để quản lý việc đóng form
 
         public frmBooking(Tours tour, User_tour user)
         {
@@ -38,6 +42,8 @@ namespace QuanLyTourDuLich.GUI
             guna2ShadowForm1 = new Guna.UI2.WinForms.Guna2ShadowForm(this);
             guna2ShadowForm1.ShadowColor = System.Drawing.Color.Black;
             guna2DragControl1 = new Guna.UI2.WinForms.Guna2DragControl(this.guna2Panel1);
+
+            // Không khởi tạo Timer ở đây, nó đã được kéo thả trong Designer
         }
 
         private void frmBooking_Load(object sender, EventArgs e)
@@ -118,7 +124,6 @@ namespace QuanLyTourDuLich.GUI
                 Status = "PENDING_PAYMENT"
             };
 
-            // *** SỬA LẠI: LƯU BOOKING NGAY ĐỂ LẤY ID THẬT ***
             Bookings createdBooking = bookingBUS.CreateBooking(_pendingBooking);
             if (createdBooking == null)
             {
@@ -133,16 +138,16 @@ namespace QuanLyTourDuLich.GUI
                 return;
             }
 
-            _pendingBooking = createdBooking; // Cập nhật booking với ID thật
+            _pendingBooking = createdBooking;
             ShowPaymentInfo(_pendingBooking);
         }
 
         private void ShowPaymentInfo(Bookings booking)
         {
             string paymentContent = $"BK{booking.BookingID} {GetLastName(_currentUser.Full_name ?? "")}";
-            long amount = (long)booking.TotalPrice; // Dùng long
+            long amount = (long)booking.TotalPrice;
 
-            lblBankInfo.Text = $@"Ngân hàng: {BANK_ID} (Vietcombank)
+            lblBankInfo.Text = $@"Ngân hàng: {BANK_ID} (MBBank)
 Số tài khoản: {ACCOUNT_NO}
 Chủ tài khoản: {ACCOUNT_NAME}
 
@@ -179,6 +184,11 @@ Số tiền: {amount:N0} đ";
 
             grpPaymentInfo.Visible = true;
             this.AcceptButton = btnConfirmPayment;
+
+            // --- *** BẮT ĐẦU TIMER *** ---
+            lblTimerCountdown.Text = "Thời gian còn lại: 15:00";
+            paymentTimer.Start();
+            // ---------------------------
         }
 
         private string GetLastName(string fullName)
@@ -188,10 +198,15 @@ Số tiền: {amount:N0} đ";
             return nameParts.Length > 0 ? nameParts[nameParts.Length - 1] : string.Empty;
         }
 
-        // --- *** SỬA SỰ KIỆN NÀY: BỎ FORM CHỜ *** ---
+
         private void btnConfirmPayment_Click(object sender, EventArgs e)
         {
             if (_pendingBooking == null) return;
+
+            // --- *** DỪNG TIMER VÀ ĐẶT CỜ *** ---
+            paymentTimer.Stop();
+            isPaymentConfirmedOrCancelled = true;
+            // ------------------------------------
 
             // Cập nhật số chỗ tour (chỉ trong biến tạm thời)
             _currentTour.AvailableSlots -= _pendingBooking.NumberOfPeople;
@@ -199,12 +214,81 @@ Số tiền: {amount:N0} đ";
             MessageBox.Show("Yêu cầu đặt tour của bạn đã được ghi nhận.\nChúng tôi sẽ kiểm tra thanh toán và xác nhận booking sớm nhất qua trang cá nhân của bạn.",
                             "Chờ Xác Nhận", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            // *** BỎ FORM CHỜ ***
-            // using(frmWaitingForPayment waitingForm = new frmWaitingForPayment(_pendingBooking.BookingID))
-            // { ... }
-
-            this.DialogResult = DialogResult.OK; // Báo cho form Details biết là đã xong
+            this.DialogResult = DialogResult.OK;
             this.Close();
+        }
+
+        // --- *** HÀM MỚI: XỬ LÝ TIMER TICK *** ---
+        private void PaymentTimer_Tick(object sender, EventArgs e)
+        {
+            remainingSeconds--;
+
+            if (remainingSeconds <= 0)
+            {
+                paymentTimer.Stop();
+                isPaymentConfirmedOrCancelled = true;
+
+                MessageBox.Show("Đã hết thời gian thanh toán. Booking của bạn đã được tự động hủy.",
+                                "Hết hạn", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                CancelBooking(); // Gọi hàm hủy
+                this.DialogResult = DialogResult.Cancel; // Báo cho form cha là đã hủy
+                this.Close();
+            }
+            else
+            {
+                TimeSpan time = TimeSpan.FromSeconds(remainingSeconds);
+                lblTimerCountdown.Text = $"Thời gian còn lại: {time.ToString(@"mm\:ss")}";
+            }
+        }
+
+        private void frmBooking_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            // Chỉ can thiệp nếu: User tự đóng (nút X), và form QR đang hiện, VÀ chưa hết giờ/chưa xác nhận
+            if (e.CloseReason == CloseReason.UserClosing && grpPaymentInfo.Visible && !isPaymentConfirmedOrCancelled)
+            {
+                var result = MessageBox.Show("Bạn chưa xác nhận thanh toán.\nNếu bạn đóng bây giờ, booking sẽ bị hủy.\n\nBạn có chắc chắn muốn thoát?",
+                                             "Xác nhận hủy",
+                                             MessageBoxButtons.YesNo,
+                                             MessageBoxIcon.Question);
+
+                if (result == DialogResult.Yes)
+                {
+                    paymentTimer.Stop();
+                    CancelBooking(); // Hủy booking
+                    this.DialogResult = DialogResult.Cancel;
+                }
+                else
+                {
+                    e.Cancel = true; // Ngăn không cho form đóng
+                }
+            }
+            else
+            {
+                // Nếu không thuộc trường hợp trên (ví dụ timer hết giờ, hoặc đã bấm xác nhận)
+                // thì phải dừng timer để tránh nó tick khi form đã đóng
+                paymentTimer.Stop();
+            }
+        }
+
+        // --- *** HÀM MỚI: HÀM HỖ TRỢ HỦY BOOKING *** ---
+        private void CancelBooking()
+        {
+            try
+            {
+                if (_pendingBooking != null && _pendingBooking.Status == "PENDING_PAYMENT")
+                {
+                    // Gọi BUS để cập nhật status -> việc này sẽ tự động cộng lại số chỗ
+                    bookingBUS.UpdateBookingStatus(_pendingBooking.BookingID, "CANCELLED");
+                    _pendingBooking.Status = "CANCELLED"; // Cập nhật trạng thái local
+                    isPaymentConfirmedOrCancelled = true; // Đặt cờ
+                }
+            }
+            catch (Exception ex)
+            {
+                // Nếu có lỗi cũng không sao, admin sẽ dọn dẹp sau
+                Console.WriteLine("Lỗi khi tự động hủy booking: " + ex.Message);
+            }
         }
     }
 }

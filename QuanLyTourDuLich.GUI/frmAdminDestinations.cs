@@ -64,11 +64,11 @@ namespace QuanLyTourDuLich.GUI
 
         private void frmAdminDestinations_Load(object sender, EventArgs e)
         {
-            LoadDestinations(); // Tải danh sách khi form load
+            LoadAllDestinations(); // Tải danh sách khi form load
         }
 
         // Tải danh sách (có thể nhận danh sách lọc từ tìm kiếm)
-        private void LoadDestinations(List<Destinations> destinations = null)
+        private void LoadAllDestinations(List<Destinations> destinations = null) //sửa lại 
         {
             try
             {
@@ -83,6 +83,29 @@ namespace QuanLyTourDuLich.GUI
                 MessageBox.Show("Lỗi tải danh sách điểm đến: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        // --- HÀM MỚI (OVERLOAD) ĐỂ HIỂN THỊ DỮ LIỆU ---
+        private void LoadDestinations(List<Destinations> destinations)
+        {
+            try
+            {
+                destinationBindingSource.DataSource = destinations;
+
+                if (dgvDestinations.Rows.Count > 0) { dgvDestinations.ClearSelection(); }
+                ClearForm(); // Xóa trắng form nhập liệu
+
+                // Thông báo nếu tìm kiếm không ra kết quả
+                if (!destinations.Any() && !string.IsNullOrWhiteSpace(txtSearch.Text))
+                {
+                    MessageBox.Show("Không tìm thấy điểm đến nào khớp với từ khóa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi hiển thị danh sách điểm đến: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
 
         // Khi chọn một dòng, hiển thị thông tin lên form
         private void dgvDestinations_SelectionChanged(object sender, EventArgs e)
@@ -119,7 +142,7 @@ namespace QuanLyTourDuLich.GUI
                 if (destinationBUS.AddDestination(newDest))
                 {
                     MessageBox.Show("Thêm điểm đến thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    LoadDestinations(); // Tải lại
+                    LoadAllDestinations(); // Tải lại
                 }
                 else
                 {
@@ -149,7 +172,7 @@ namespace QuanLyTourDuLich.GUI
                 if (destinationBUS.ModifyDestination(updatedData))
                 {
                     MessageBox.Show("Cập nhật điểm đến thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    LoadDestinations(); // Tải lại
+                    LoadAllDestinations(); // Tải lại
                 }
                 else
                 {
@@ -165,55 +188,79 @@ namespace QuanLyTourDuLich.GUI
         // Sự kiện click nút "Xóa"
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            if (dgvDestinations.CurrentRow != null && dgvDestinations.CurrentRow.DataBoundItem is Destinations selectedDest)
+            // 1. Kiểm tra đã chọn dòng chưa
+            if (dgvDestinations.CurrentRow == null || !(dgvDestinations.CurrentRow.DataBoundItem is Destinations selectedDest))
             {
-                if (MessageBox.Show($"Bạn có chắc chắn muốn xóa điểm đến '{selectedDest.Name}' không? \nLƯU Ý: Chỉ xóa được nếu không có Tour nào thuộc điểm đến này.",
-                                    "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                MessageBox.Show("Vui lòng chọn một điểm đến để xóa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                // 2. (YÊU CẦU 1) Kiểm tra xem có tour nào liên kết không
+                if (destinationBUS.CheckDestinationHasTours(selectedDest.DestinationID))
                 {
-                    try
+                    // Nếu có tour -> Báo lỗi và không cho xóa
+                    MessageBox.Show(
+                        $"Không thể xóa điểm đến '{selectedDest.Name}'.\nLý do: Vẫn còn tour du lịch đang sử dụng điểm đến này.",
+                        "Lỗi ràng buộc",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+                else
+                {
+                    // 3. (YÊU CẦU 2) Nếu không có tour -> Hiển thị thông báo xác nhận
+                    var dialogResult = MessageBox.Show(
+                        $"Điểm đến '{selectedDest.Name}' không có tour nào liên kết.\nBạn có chắc chắn muốn xóa điểm đến này không?",
+                        "Xác nhận xóa",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question);
+
+                    if (dialogResult == DialogResult.Yes)
                     {
+                        // 4. Nếu user đồng ý -> Thực hiện xóa
                         if (destinationBUS.RemoveDestination(selectedDest.DestinationID))
                         {
                             MessageBox.Show("Xóa điểm đến thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            LoadDestinations(); // Tải lại
-                        }
-                        else
-                        {
-                            MessageBox.Show("Xóa thất bại. Điểm đến này có thể đang được sử dụng bởi một hoặc nhiều Tour.", "Lỗi ràng buộc", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            LoadAllDestinations(); // Tải lại
                         }
                     }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Lỗi khi xóa điểm đến: " + ex.Message, "Lỗi hệ thống", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                    // Nếu user chọn No -> không làm gì cả
                 }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Vui lòng chọn một điểm đến để xóa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                // Bắt các lỗi khác (ví dụ: lỗi CSDL, hoặc lỗi Foreign Key nếu có)
+                MessageBox.Show("Lỗi khi xóa điểm đến: " + ex.Message, "Lỗi hệ thống", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        // Sự kiện click nút "Tìm" (Chưa làm, có thể thêm sau nếu cần)
+        // Sự kiện click nút "Tìm"
         private void btnSearch_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Chức năng tìm kiếm chưa được cài đặt.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            // string keyword = txtSearch.Text.Trim();
-            // try
-            // {
-            //     // Cần thêm hàm Search trong DestinationBUS
-            //     // var searchResults = destinationBUS.SearchDestinations(keyword);
-            //     // LoadDestinations(searchResults);
-            //     // if (!searchResults.Any()) { MessageBox.Show("Không tìm thấy..."); }
-            // }
-            // catch (Exception ex) { /* ... báo lỗi ... */ }
+            string keyword = txtSearch.Text.Trim();
+            if (string.IsNullOrEmpty(keyword))
+            {
+                MessageBox.Show("Vui lòng nhập từ khóa để tìm kiếm.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            try
+            {
+                var searchResults = destinationBUS.SearchDestinations(keyword);
+                LoadDestinations(searchResults); // Tải kết quả
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi tìm kiếm: " + ex.Message, "Lỗi hệ thống", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         // Sự kiện click nút "Tải lại"
         private void btnLoadAll_Click(object sender, EventArgs e)
         {
             txtSearch.Clear();
-            LoadDestinations(); // Tải lại tất cả
+            LoadAllDestinations(); // Tải lại tất cả
         }
 
         // Hàm kiểm tra dữ liệu nhập vào (Validation)
@@ -236,5 +283,7 @@ namespace QuanLyTourDuLich.GUI
             };
             return true;
         }
+
+
     }
 }

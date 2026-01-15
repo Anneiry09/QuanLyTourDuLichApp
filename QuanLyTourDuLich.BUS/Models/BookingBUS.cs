@@ -77,6 +77,36 @@ namespace QuanLyTourDuLich.BUS
             }
         }
 
+        public List<Bookings> SearchBookings(string keyword)
+        {
+            // Lấy query gốc (đã kèm user và tour)
+            var query = db.Bookings
+                          .Include(b => b.User_tour)
+                          .Include(b => b.Tours)
+                          .AsQueryable();
+
+            if (string.IsNullOrWhiteSpace(keyword))
+            {
+                return query.OrderByDescending(b => b.BookingDate).ToList();
+            }
+
+            string keywordLower = keyword.ToLower();
+            int.TryParse(keyword, out int searchId); // Thử chuyển keyword thành ID
+
+            // Lọc trong C# (LINQ to Objects)
+            // (Lọc SQL trực tiếp sẽ phức tạp hơn vì .ToLower() và .TryParse)
+            var allBookings = query.ToList();
+
+            var filteredBookings = allBookings.Where(b =>
+                (searchId != 0 && b.BookingID == searchId) || // 1. Tìm theo Booking ID
+                (b.User_tour?.Full_name ?? "").ToLower().Contains(keywordLower) || // 2. Tìm theo Tên User
+                (b.Tours?.Name ?? "").ToLower().Contains(keywordLower) // 3. Tìm theo Tên Tour
+            ).OrderByDescending(b => b.BookingDate)
+             .ToList();
+
+            return filteredBookings;
+        }
+
         public bool UpdateBookingStatus(int bookingId, string newStatus)
         {
             if (bookingId <= 0 || string.IsNullOrWhiteSpace(newStatus)) return false;
@@ -85,8 +115,17 @@ namespace QuanLyTourDuLich.BUS
                 var booking = db.Bookings.Find(bookingId);
                 if (booking == null) return false;
 
+                // --- *** YÊU CẦU MỚI: CHẶN CẬP NHẬT KHI ĐÃ HỦY *** ---
+                // Nếu trạng thái hiện tại đã là CANCELLED, không cho phép bất kỳ thay đổi nào nữa.
+                if (booking.Status == "CANCELLED")
+                {
+                    return false;
+                }
+                // ---------------------------------------------------
+
                 // *** LOGIC CỘNG LẠI SỐ CHỖ NẾU HỦY ***
-                if (booking.Status != "CANCELLED" && newStatus == "CANCELLED")
+                // Logic này chỉ chạy khi (booking.Status != "CANCELLED") VÀ (newStatus == "CANCELLED")
+                if (newStatus == "CANCELLED")
                 {
                     var tour = db.Tours.Find(booking.TourID);
                     if (tour != null)
@@ -95,21 +134,21 @@ namespace QuanLyTourDuLich.BUS
                         db.Entry(tour).State = EntityState.Modified;
                     }
                 }
-                // *** LOGIC TRỪ SỐ CHỖ NẾU XÁC NHẬN TỪ TRẠNG THÁI HỦY ***
-                else if (booking.Status == "CANCELLED" && newStatus != "CANCELLED")
+
+                // *** ĐÃ XÓA LOGIC "else if (booking.Status == "CANCELLED"..." VÌ YÊU CẦU MỚI ***
+
+                // Nếu chuyển sang CONFIRMED (từ NEW hoặc PENDING), kiểm tra lại số chỗ cho chắc
+                // (Mặc dù chỗ đã bị trừ khi tạo, nhưng nên check lại)
+                if (newStatus == "CONFIRMED" && (booking.Status == "NEW" || booking.Status == "PENDING_PAYMENT"))
                 {
                     var tour = db.Tours.Find(booking.TourID);
-                    if (tour != null)
-                    {
-                        // Kiểm tra xem còn đủ chỗ không
-                        if (tour.AvailableSlots < booking.NumberOfPeople)
-                        {
-                            // Không cho phép xác nhận lại vì đã hết chỗ
-                            return false;
-                        }
-                        tour.AvailableSlots -= booking.NumberOfPeople;
-                        db.Entry(tour).State = EntityState.Modified;
-                    }
+                    if (tour == null) return false; // Tour bị xóa?
+
+                    // Check này có thể không cần thiết nếu bạn đã trừ chỗ khi tạo
+                    // if (tour.AvailableSlots < 0) {
+                    //    // Xử lý tình huống âm chỗ (có thể không cho confirm)
+                    //    return false;
+                    // }
                 }
 
                 booking.Status = newStatus;
@@ -123,6 +162,19 @@ namespace QuanLyTourDuLich.BUS
                 return false;
             }
         }
+        // --- *** HÀM MỚI CHO BÁO CÁO *** ---
+        /// <summary>
+        /// Lấy tất cả các booking ĐÃ XÁC NHẬN (CONFIRMED) trong một năm cụ thể.
+        /// Chỉ booking đã xác nhận mới được tính vào doanh thu.
+        /// </summary>
+        public List<Bookings> GetConfirmedBookingsByYear(int year)
+        {
+            return db.Bookings
+                .Where(b => b.Status == "CONFIRMED" && b.BookingDate.Year == year)
+                .ToList();
+        }
+        // --- *** HẾT HÀM MỚI *** ---
+
 
         public void Dispose()
         {

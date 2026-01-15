@@ -20,6 +20,43 @@ namespace QuanLyTourDuLich.BUS
             return db.Destinations.Find(destId);
         }
 
+        // --- PHƯƠNG THỨC MỚI ---
+        /// <summary>
+        /// Lấy thông tin một điểm đến, kèm theo danh sách các tour thuộc điểm đến đó
+        /// </summary>
+        public Destinations GetDestinationWithTours(int destId)
+        {
+            return db.Destinations
+                     .Include(d => d.Tours) // Quan trọng: Lấy kèm các tour
+                     .FirstOrDefault(d => d.DestinationID == destId);
+        }
+        // --- HẾT PHƯƠNG THỨC MỚI ---
+
+        // --- *** HÀM MỚI (Cho yêu cầu của bạn) *** ---
+        public bool CheckDestinationHasTours(int destId)
+        {
+            return db.Tours.Any(t => t.DestinationID == destId);
+        }
+        //
+        // --- HÀM MỚI ĐỂ TÌM KIẾM ĐIỂM ĐẾN ---
+        public List<Destinations> SearchDestinations(string keyword)
+        {
+            if (string.IsNullOrWhiteSpace(keyword))
+            {
+                return GetAllDestinations(); // Trả về tất cả nếu keyword rỗng
+            }
+
+            string keywordLower = keyword.ToLower();
+            int.TryParse(keyword, out int searchId); // Thử chuyển keyword thành ID
+
+            // Tìm kiếm trên nhiều trường
+            return db.Destinations.Where(d =>
+                (searchId != 0 && d.DestinationID == searchId) || // 1. Tìm theo ID
+                d.Name.ToLower().Contains(keywordLower) // 2. Tìm theo Tên
+            ).OrderBy(d => d.Name).ToList();
+        }
+        // --- HẾT HÀM MỚI ---
+
         public bool AddDestination(Destinations destination)
         {
             if (destination == null || string.IsNullOrWhiteSpace(destination.Name))
@@ -79,20 +116,15 @@ namespace QuanLyTourDuLich.BUS
                 var dest = db.Destinations.Find(destId);
                 if (dest == null) return false;
 
-                // Kiểm tra ràng buộc (ví dụ: có Tour nào thuộc điểm đến này không?)
-                if (db.Tours.Any(t => t.DestinationID == destId))
-                {
-                    return false; // Không thể xóa vì đang được sử dụng
-                }
-
                 db.Destinations.Remove(dest);
                 db.SaveChanges();
                 return true;
             }
             catch (Exception ex)
             {
+                // Bắt lỗi ràng buộc khóa ngoại nếu tour đang dùng
                 Console.WriteLine("Lỗi xóa điểm đến: " + ex.Message);
-                return false;
+                throw new InvalidOperationException("Xóa thất bại. Đảm bảo không có tour nào đang tham chiếu đến điểm đến này.", ex);
             }
         }
 

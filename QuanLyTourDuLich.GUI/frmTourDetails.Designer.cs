@@ -18,16 +18,20 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             guna2BorderlessForm1 = new Guna.UI2.WinForms.Guna2BorderlessForm(components);
             guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
             guna2ControlBox1 = new Guna.UI2.WinForms.Guna2ControlBox();
@@ -44,6 +48,8 @@
             picTourImage = new Guna.UI2.WinForms.Guna2PictureBox();
             guna2ShadowForm1 = new Guna.UI2.WinForms.Guna2ShadowForm(components);
             guna2DragControl1 = new Guna.UI2.WinForms.Guna2DragControl(components);
+            guna2ControlBox2 = new Guna.UI2.WinForms.Guna2ControlBox();
+            guna2ControlBox3 = new Guna.UI2.WinForms.Guna2ControlBox();
             guna2Panel1.SuspendLayout();
             panelContent.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picTourImage).BeginInit();
@@ -60,21 +66,23 @@
             guna2Panel1.BackColor = Color.White;
             guna2Panel1.BorderColor = Color.Gainsboro;
             guna2Panel1.BorderThickness = 1;
+            guna2Panel1.Controls.Add(guna2ControlBox3);
+            guna2Panel1.Controls.Add(guna2ControlBox2);
             guna2Panel1.Controls.Add(guna2ControlBox1);
             guna2Panel1.Controls.Add(panelContent);
-            guna2Panel1.CustomizableEdges = customizableEdges9;
+            guna2Panel1.CustomizableEdges = customizableEdges13;
             guna2Panel1.Dock = DockStyle.Fill;
             guna2Panel1.Location = new Point(0, 0);
             guna2Panel1.Margin = new Padding(4, 3, 4, 3);
             guna2Panel1.Name = "guna2Panel1";
-            guna2Panel1.ShadowDecoration.CustomizableEdges = customizableEdges10;
+            guna2Panel1.ShadowDecoration.CustomizableEdges = customizableEdges14;
             guna2Panel1.Size = new Size(933, 692);
             guna2Panel1.TabIndex = 0;
             // 
             // guna2ControlBox1
             // 
             guna2ControlBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            guna2ControlBox1.CustomizableEdges = customizableEdges1;
+            guna2ControlBox1.CustomizableEdges = customizableEdges5;
             guna2ControlBox1.FillColor = Color.Transparent;
             guna2ControlBox1.HoverState.FillColor = Color.FromArgb(239, 68, 68);
             guna2ControlBox1.HoverState.IconColor = Color.White;
@@ -82,7 +90,7 @@
             guna2ControlBox1.Location = new Point(877, 3);
             guna2ControlBox1.Margin = new Padding(4, 3, 4, 3);
             guna2ControlBox1.Name = "guna2ControlBox1";
-            guna2ControlBox1.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            guna2ControlBox1.ShadowDecoration.CustomizableEdges = customizableEdges6;
             guna2ControlBox1.Size = new Size(52, 33);
             guna2ControlBox1.TabIndex = 1;
             // 
@@ -100,11 +108,11 @@
             panelContent.Controls.Add(lblPrice);
             panelContent.Controls.Add(lblTourName);
             panelContent.Controls.Add(picTourImage);
-            panelContent.CustomizableEdges = customizableEdges7;
+            panelContent.CustomizableEdges = customizableEdges11;
             panelContent.Location = new Point(14, 44);
             panelContent.Margin = new Padding(4, 3, 4, 3);
             panelContent.Name = "panelContent";
-            panelContent.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            panelContent.ShadowDecoration.CustomizableEdges = customizableEdges12;
             panelContent.Size = new Size(905, 635);
             panelContent.TabIndex = 0;
             // 
@@ -189,7 +197,7 @@
             btnBookNow.BackColor = Color.Transparent;
             btnBookNow.BorderRadius = 8;
             btnBookNow.Cursor = Cursors.Hand;
-            btnBookNow.CustomizableEdges = customizableEdges3;
+            btnBookNow.CustomizableEdges = customizableEdges7;
             btnBookNow.FillColor = Color.FromArgb(6, 182, 212);
             btnBookNow.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
             btnBookNow.ForeColor = Color.White;
@@ -198,7 +206,7 @@
             btnBookNow.Margin = new Padding(4, 3, 4, 3);
             btnBookNow.Name = "btnBookNow";
             btnBookNow.ShadowDecoration.BorderRadius = 8;
-            btnBookNow.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            btnBookNow.ShadowDecoration.CustomizableEdges = customizableEdges8;
             btnBookNow.ShadowDecoration.Depth = 10;
             btnBookNow.ShadowDecoration.Enabled = true;
             btnBookNow.ShadowDecoration.Shadow = new Padding(0, 0, 4, 4);
@@ -241,14 +249,14 @@
             // 
             picTourImage.BackColor = Color.Transparent;
             picTourImage.BorderRadius = 10;
-            picTourImage.CustomizableEdges = customizableEdges5;
+            picTourImage.CustomizableEdges = customizableEdges9;
             picTourImage.ImageRotate = 0F;
             picTourImage.Location = new Point(18, 15);
             picTourImage.Margin = new Padding(4, 3, 4, 3);
             picTourImage.Name = "picTourImage";
             picTourImage.ShadowDecoration.BorderRadius = 10;
             picTourImage.ShadowDecoration.Color = Color.Gray;
-            picTourImage.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            picTourImage.ShadowDecoration.CustomizableEdges = customizableEdges10;
             picTourImage.ShadowDecoration.Depth = 10;
             picTourImage.ShadowDecoration.Enabled = true;
             picTourImage.ShadowDecoration.Shadow = new Padding(3, 3, 5, 5);
@@ -262,6 +270,38 @@
             guna2DragControl1.DockIndicatorTransparencyValue = 0.6D;
             guna2DragControl1.TargetControl = guna2Panel1;
             guna2DragControl1.UseTransparentDrag = true;
+            // 
+            // guna2ControlBox2
+            // 
+            guna2ControlBox2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            guna2ControlBox2.ControlBoxType = Guna.UI2.WinForms.Enums.ControlBoxType.MaximizeBox;
+            guna2ControlBox2.CustomizableEdges = customizableEdges3;
+            guna2ControlBox2.FillColor = Color.Transparent;
+            guna2ControlBox2.HoverState.FillColor = Color.FromArgb(239, 68, 68);
+            guna2ControlBox2.HoverState.IconColor = Color.White;
+            guna2ControlBox2.IconColor = Color.DimGray;
+            guna2ControlBox2.Location = new Point(817, 3);
+            guna2ControlBox2.Margin = new Padding(4, 3, 4, 3);
+            guna2ControlBox2.Name = "guna2ControlBox2";
+            guna2ControlBox2.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            guna2ControlBox2.Size = new Size(52, 33);
+            guna2ControlBox2.TabIndex = 1;
+            // 
+            // guna2ControlBox3
+            // 
+            guna2ControlBox3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            guna2ControlBox3.ControlBoxType = Guna.UI2.WinForms.Enums.ControlBoxType.MinimizeBox;
+            guna2ControlBox3.CustomizableEdges = customizableEdges1;
+            guna2ControlBox3.FillColor = Color.Transparent;
+            guna2ControlBox3.HoverState.FillColor = Color.FromArgb(239, 68, 68);
+            guna2ControlBox3.HoverState.IconColor = Color.White;
+            guna2ControlBox3.IconColor = Color.DimGray;
+            guna2ControlBox3.Location = new Point(757, 3);
+            guna2ControlBox3.Margin = new Padding(4, 3, 4, 3);
+            guna2ControlBox3.Name = "guna2ControlBox3";
+            guna2ControlBox3.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            guna2ControlBox3.Size = new Size(52, 33);
+            guna2ControlBox3.TabIndex = 1;
             // 
             // frmTourDetails
             // 
@@ -301,5 +341,7 @@
         private Guna.UI2.WinForms.Guna2ControlBox guna2ControlBox1;
         private Guna.UI2.WinForms.Guna2ShadowForm guna2ShadowForm;
         private Guna.UI2.WinForms.Guna2DragControl guna2DragControl;
+        private Guna.UI2.WinForms.Guna2ControlBox guna2ControlBox3;
+        private Guna.UI2.WinForms.Guna2ControlBox guna2ControlBox2;
     }
 }

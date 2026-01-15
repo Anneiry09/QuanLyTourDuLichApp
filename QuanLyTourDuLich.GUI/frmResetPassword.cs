@@ -26,7 +26,6 @@ namespace QuanLyTourDuLich.GUI
             guna2ShadowForm1.ShadowColor = System.Drawing.Color.Black;
         }
 
-        // Constructor mặc định (nếu không truyền token)
         public frmResetPassword() : this(string.Empty) // Gọi constructor kia với token rỗng
         {
             txtToken.ReadOnly = false; // Cho phép nhập token nếu không được truyền vào

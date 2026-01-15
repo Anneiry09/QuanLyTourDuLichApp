@@ -1,5 +1,5 @@
 ﻿using QuanLyTourDuLich.DAL.Models;
-using QuanLyTourDuLich.GUI; // Thêm using này để gọi frmBooking
+using QuanLyTourDuLich.GUI;
 using System;
 using System.Drawing;
 using System.IO;
@@ -33,7 +33,7 @@ namespace QuanLyTourDuLich.GUI
                 this.Close();
                 return;
             }
-            LoadTourData(); // Tải dữ liệu
+            LoadTourData();
         }
 
         private void LoadTourData()
@@ -100,8 +100,8 @@ namespace QuanLyTourDuLich.GUI
 
             using (frmBooking bookingForm = new frmBooking(_currentTour, _currentUser))
             {
-                this.Hide();
-                DialogResult bookingResult = bookingForm.ShowDialog();
+              
+                DialogResult bookingResult = bookingForm.ShowDialog(this); // Thêm (this) để nó modal đè lên form này
 
                 // Sau khi form booking đóng
                 if (bookingResult == DialogResult.OK) // Nếu user đã qua bước thanh toán
@@ -117,10 +117,9 @@ namespace QuanLyTourDuLich.GUI
                     this.DialogResult = DialogResult.OK; // Báo cho frmMain biết để refresh
                     this.Close(); // Đóng form chi tiết
                 }
-                else // Nếu user hủy (từ form booking)
+                else 
                 {
-                    this.Show(); // Hiện lại form chi tiết
-                                 // Không cần làm gì thêm
+                    //this.Show(); // *** BỎ DÒNG NÀY ĐI ***
                 }
             }
         }

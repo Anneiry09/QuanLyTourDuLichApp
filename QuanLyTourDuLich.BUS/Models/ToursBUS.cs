@@ -9,15 +9,41 @@ using System.Globalization; // Cho RemoveAccents
 
 namespace QuanLyTourDuLich.BUS
 {
+    // --- LỚP TIÊU CHÍ TÌM KIẾM (Đã cập nhật) ---
+    public class TourSearchCriteria
+    {
+        public string Keyword { get; set; }
+        public int? DestinationID { get; set; }
+        public decimal? MinPrice { get; set; }
+        public decimal? MaxPrice { get; set; }
+        public int? MinSlots { get; set; }
+
+        // --- Thuộc tính mới cho Admin Filter ---
+        public bool? IsActive { get; set; } // true = chỉ lấy active, null = lấy tất cả
+        public bool HidePastTours { get; set; } // true = chỉ lấy tour tương lai
+    }
+    // ------------------------------------
+
     public class TourBUS
     {
         private DbConnection db = new DbConnection();
 
+        // --- HÀM 1: DÙNG CHO ADMIN (Lấy tất cả, không lọc) ---
         public List<Tours> GetAllTours()
         {
             // Lấy kèm thông tin điểm đến
             return db.Tours.Include(t => t.Destinations)
-                           .OrderByDescending(t => t.StartDate) // Sắp xếp theo ngày mới nhất
+                           .OrderByDescending(t => t.StartDate)
+                           .ToList();
+        }
+
+        // --- *** HÀM MỚI 1: DÙNG CHO KHÁCH HÀNG (Lọc ngày VÀ trạng thái) *** ---
+        public List<Tours> GetAvailableCustomerTours()
+        {
+            return db.Tours.Include(t => t.Destinations)
+                           // *** SỬA LẠI: Thêm && t.IsActive == true ***
+                           .Where(t => t.StartDate >= DateTime.Today && t.IsActive == true)
+                           .OrderBy(t => t.StartDate) // Sắp xếp theo ngày gần nhất
                            .ToList();
         }
 
@@ -28,25 +54,98 @@ namespace QuanLyTourDuLich.BUS
                            .FirstOrDefault(t => t.TourID == tourId);
         }
 
-        public List<Tours> SearchTours(string keyword)
+        // --- HÀM 2: DÙNG CHO ADMIN (Tìm tất cả, có lọc chi tiết) ---
+        public List<Tours> SearchTours(TourSearchCriteria criteria)
         {
-            var searchTermUnaccentedLower = RemoveAccents(keyword ?? "").ToLower();
+            var query = db.Tours.Include(t => t.Destinations).AsQueryable();
 
-            var query = db.Tours.Include(t => t.Destinations).AsQueryable(); // Bắt đầu với IQueryable
+            // 1. Lọc trên SQL (hiệu quả)
 
-            if (!string.IsNullOrEmpty(searchTermUnaccentedLower))
+            // --- BỘ LỌC MỚI CHO ADMIN ---
+            if (criteria.IsActive.HasValue)
             {
-                // Lọc bằng cách chuyển cả dữ liệu DB về chữ thường, bỏ dấu rồi so sánh Contains
-                // LƯU Ý: Cách lọc này có thể chậm với DB lớn vì hàm RemoveAccents chạy ở C#
-                // Nên cân nhắc thêm cột không dấu vào DB để tối ưu
-                query = query.ToList() // Tải dữ liệu về bộ nhớ để lọc bằng C#
-                             .Where(t =>
-                                   RemoveAccents(t.Name ?? "").ToLower().Contains(searchTermUnaccentedLower) ||
-                                   RemoveAccents(t.Destinations?.Name ?? "").ToLower().Contains(searchTermUnaccentedLower)
-                              ).AsQueryable(); // Chuyển lại IQueryable nếu cần
+                query = query.Where(t => t.IsActive == criteria.IsActive.Value);
+            }
+            if (criteria.HidePastTours)
+            {
+                query = query.Where(t => t.StartDate >= DateTime.Today);
+            }
+            // ---------------------------
+
+            if (criteria.DestinationID.HasValue && criteria.DestinationID.Value > 0)
+            {
+                query = query.Where(t => t.DestinationID == criteria.DestinationID.Value);
+            }
+            if (criteria.MinPrice.HasValue)
+            {
+                query = query.Where(t => t.BasePrice >= criteria.MinPrice.Value);
+            }
+            if (criteria.MaxPrice.HasValue && criteria.MaxPrice.Value > 0)
+            {
+                query = query.Where(t => t.BasePrice <= criteria.MaxPrice.Value);
+            }
+            if (criteria.MinSlots.HasValue && criteria.MinSlots.Value > 0)
+            {
+                query = query.Where(t => t.AvailableSlots >= criteria.MinSlots.Value);
             }
 
-            return query.OrderBy(t => t.BasePrice).ToList();
+            // 2. Tải danh sách đã lọc (bằng SQL) về C#
+            var sqlFilteredTours = query.ToList();
+
+            // 3. Lọc bằng C# (cho từ khóa không dấu)
+            if (!string.IsNullOrWhiteSpace(criteria.Keyword))
+            {
+                var searchTermUnaccentedLower = RemoveAccents(criteria.Keyword).ToLower();
+                sqlFilteredTours = sqlFilteredTours.Where(t =>
+                        RemoveAccents(t.Name ?? "").ToLower().Contains(searchTermUnaccentedLower) ||
+                        RemoveAccents(t.Destinations?.Name ?? "").ToLower().Contains(searchTermUnaccentedLower)
+                    ).ToList();
+            }
+
+            return sqlFilteredTours.OrderByDescending(t => t.StartDate).ToList(); // Sắp xếp lại theo ngày
+        }
+
+        // --- *** HÀM MỚI 2: DÙNG CHO KHÁCH HÀNG (Tìm tour CÒN BÁN & CHƯA ĐI) *** ---
+        public List<Tours> SearchAvailableCustomerTours(TourSearchCriteria criteria)
+        {
+            var query = db.Tours.Include(t => t.Destinations).AsQueryable();
+
+            // *** SỬA LẠI: Thêm && t.IsActive == true ***
+            query = query.Where(t => t.StartDate >= DateTime.Today && t.IsActive == true);
+            // ----------------------------------------
+
+            // 1. Lọc trên SQL (hiệu quả)
+            if (criteria.DestinationID.HasValue && criteria.DestinationID.Value > 0)
+            {
+                query = query.Where(t => t.DestinationID == criteria.DestinationID.Value);
+            }
+            if (criteria.MinPrice.HasValue)
+            {
+                query = query.Where(t => t.BasePrice >= criteria.MinPrice.Value);
+            }
+            if (criteria.MaxPrice.HasValue && criteria.MaxPrice.Value > 0)
+            {
+                query = query.Where(t => t.BasePrice <= criteria.MaxPrice.Value);
+            }
+            if (criteria.MinSlots.HasValue && criteria.MinSlots.Value > 0)
+            {
+                query = query.Where(t => t.AvailableSlots >= criteria.MinSlots.Value);
+            }
+
+            // 2. Tải danh sách đã lọc (bằng SQL) về C#
+            var sqlFilteredTours = query.ToList();
+
+            // 3. Lọc bằng C# (cho từ khóa không dấu)
+            if (!string.IsNullOrWhiteSpace(criteria.Keyword))
+            {
+                var searchTermUnaccentedLower = RemoveAccents(criteria.Keyword).ToLower();
+                sqlFilteredTours = sqlFilteredTours.Where(t =>
+                        RemoveAccents(t.Name ?? "").ToLower().Contains(searchTermUnaccentedLower) ||
+                        RemoveAccents(t.Destinations?.Name ?? "").ToLower().Contains(searchTermUnaccentedLower)
+                    ).ToList();
+            }
+
+            return sqlFilteredTours.OrderBy(t => t.BasePrice).ToList();
         }
 
 
@@ -60,6 +159,7 @@ namespace QuanLyTourDuLich.BUS
 
             try
             {
+                // IsActive sẽ được tự động gán là true (1) bởi Default Value trong CSDL
                 db.Tours.Add(tour);
                 db.SaveChanges();
                 return true;
@@ -88,9 +188,9 @@ namespace QuanLyTourDuLich.BUS
                 // Cập nhật các thuộc tính (cách đơn giản)
                 db.Entry(existingTour).CurrentValues.SetValues(tour);
 
-                // Hoặc gán từng thuộc tính nếu muốn kiểm soát chặt hơn
-                // existingTour.Name = tour.Name;
-                // existingTour.BasePrice = tour.BasePrice; ...
+                // Đảm bảo IsActive được cập nhật đúng
+                existingTour.IsActive = tour.IsActive;
+
 
                 db.SaveChanges();
                 return true;
@@ -102,26 +202,23 @@ namespace QuanLyTourDuLich.BUS
             }
         }
 
-        public bool RemoveTour(int tourId)
+        // --- HÀM MỚI: ĐỔI TRẠNG THÁI (XÓA MỀM) ---
+        public bool ToggleTourStatus(int tourId)
         {
-            if (tourId <= 0) return false;
-
             try
             {
                 var tour = db.Tours.Find(tourId);
                 if (tour == null) return false;
 
-                // Cần kiểm tra xem tour có đang được tham chiếu không (ví dụ: trong Bookings)
-                // Nếu có ràng buộc khóa ngoại và có booking, lệnh Remove sẽ báo lỗi
-                // if (db.Bookings.Any(b => b.TourID == tourId)) { return false; /* Hoặc throw lỗi */ }
-
-                db.Tours.Remove(tour);
+                // Đảo ngược trạng thái
+                tour.IsActive = !tour.IsActive;
+                db.Entry(tour).State = EntityState.Modified;
                 db.SaveChanges();
                 return true;
             }
-            catch (Exception ex) // Bắt lỗi khóa ngoại nếu có
+            catch (Exception ex)
             {
-                Console.WriteLine("Lỗi xóa tour: " + ex.Message);
+                Console.WriteLine("Lỗi đổi trạng thái tour: " + ex.Message);
                 return false;
             }
         }
@@ -148,3 +245,4 @@ namespace QuanLyTourDuLich.BUS
         }
     }
 }
+

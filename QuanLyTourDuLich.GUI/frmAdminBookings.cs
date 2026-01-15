@@ -141,11 +141,20 @@ namespace QuanLyTourDuLich.GUI
                 txtBookingID.Text = selectedBooking.BookingID.ToString();
                 txtUserFullName.Text = selectedBooking.UserFullName;
                 txtTourName.Text = selectedBooking.TourName;
-                cmbStatus.SelectedItem = selectedBooking.Status; // Chọn trạng thái hiện tại
-
-                // Bật controls
-                cmbStatus.Enabled = true;
-                btnUpdateStatus.Enabled = true;
+                cmbStatus.SelectedItem = selectedBooking.Status; // Chọn trạng thái hiện tại 
+                // Kiểm tra xem booking đã bị hủy chưa
+                if (selectedBooking.Status == "CANCELLED")
+                {
+                    // Nếu đã hủy, vô hiệu hóa
+                    cmbStatus.Enabled = false;
+                    btnUpdateStatus.Enabled = false;
+                }
+                else
+                {
+                    // Nếu chưa hủy (NEW, CONFIRMED, PENDING_PAYMENT...), cho phép sửa
+                    cmbStatus.Enabled = true;
+                    btnUpdateStatus.Enabled = true;
+                }
             }
             else
             {
@@ -187,8 +196,6 @@ namespace QuanLyTourDuLich.GUI
                 MessageBox.Show("Trạng thái không có gì thay đổi.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-
-
             try
             {
                 if (bookingBUS.UpdateBookingStatus(selectedBooking.BookingID, newStatus))
@@ -198,7 +205,8 @@ namespace QuanLyTourDuLich.GUI
                 }
                 else
                 {
-                    MessageBox.Show("Cập nhật trạng thái thất bại.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    // Lỗi này có thể xảy ra nếu BUS (lớp 2) chặn (ví dụ: hết chỗ khi CONFIRM)
+                    MessageBox.Show("Cập nhật trạng thái thất bại.\nLý do: Booking đã bị hủy (không thể sửa) hoặc Tour đã hết chỗ.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             catch (Exception ex)
@@ -206,11 +214,51 @@ namespace QuanLyTourDuLich.GUI
                 MessageBox.Show("Lỗi khi cập nhật trạng thái: " + ex.Message, "Lỗi hệ thống", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        private void LoadBookings(List<Bookings> bookingList)
+        {
+            try
+            {
+                // Tạo danh sách mới để hiển thị (lấy tên thay vì ID)
+                var displayList = bookingList.Select(b => new BookingDisplayModel(b)).ToList();
+
+                bookingBindingSource.DataSource = displayList;
+
+                if (dgvBookings.Rows.Count > 0) { dgvBookings.ClearSelection(); }
+                ClearForm(); // Xóa trắng form chi tiết
+                btnUpdateStatus.Enabled = false; // Tắt nút cập nhật ban đầu
+                cmbStatus.Enabled = false;
+
+                // Thông báo nếu tìm kiếm không ra kết quả
+                if (!displayList.Any() && !string.IsNullOrWhiteSpace(txtSearch.Text))
+                {
+                    MessageBox.Show("Không tìm thấy booking nào khớp với từ khóa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi hiển thị danh sách booking: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
 
         // Sự kiện click nút "Tìm" (Chưa làm)
         private void btnSearch_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Chức năng tìm kiếm chưa được cài đặt.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            string keyword = txtSearch.Text.Trim();
+            if (string.IsNullOrEmpty(keyword))
+            {
+                MessageBox.Show("Vui lòng nhập từ khóa để tìm kiếm.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            try
+            {
+                var searchResults = bookingBUS.SearchBookings(keyword);
+                LoadBookings(searchResults); // Tải kết quả
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi tìm kiếm: " + ex.Message, "Lỗi hệ thống", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         // Sự kiện click nút "Tải lại"
@@ -218,6 +266,11 @@ namespace QuanLyTourDuLich.GUI
         {
             txtSearch.Clear();
             LoadBookings(); // Tải lại tất cả
+        }
+
+        private void guna2ControlBox3_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

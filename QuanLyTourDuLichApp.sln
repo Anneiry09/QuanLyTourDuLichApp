@@ -1,13 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36603.0 d17.14
+VisualStudioVersion = 17.14.36603.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuanLyTourDuLich.GUI", "QuanLyTourDuLich.GUI\QuanLyTourDuLich.GUI.csproj", "{9AA85BDB-3FFA-411C-959E-0E16806B8134}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuanLyTourDuLich.DAL", "QuanLyTourDuLich.DAL\QuanLyTourDuLich.DAL.csproj", "{D83F298C-0B99-4C8A-B95A-611380CA793C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuanLyTourDuLich.BUS", "QuanLyTourDuLich.BUS\QuanLyTourDuLich.BUS.csproj", "{4EEA7B33-C9F8-49F2-971A-FCAFB6890B96}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "AnApp", "AnApp\AnApp.vdproj", "{4E4EE4E8-B9F8-B395-0484-90CF786B8F0A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,6 +29,8 @@ Global
 		{4EEA7B33-C9F8-49F2-971A-FCAFB6890B96}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4EEA7B33-C9F8-49F2-971A-FCAFB6890B96}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4EEA7B33-C9F8-49F2-971A-FCAFB6890B96}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4E4EE4E8-B9F8-B395-0484-90CF786B8F0A}.Debug|Any CPU.ActiveCfg = Debug
+		{4E4EE4E8-B9F8-B395-0484-90CF786B8F0A}.Release|Any CPU.ActiveCfg = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

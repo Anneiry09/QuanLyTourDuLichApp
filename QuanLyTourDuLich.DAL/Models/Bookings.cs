@@ -8,6 +8,11 @@ namespace QuanLyTourDuLich.DAL.Models
 
     public partial class Bookings
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Bookings()
+        {
+            Ratings = new HashSet<Ratings>();
+        }
         [Key]
         public int BookingID { get; set; }
 
@@ -26,7 +31,11 @@ namespace QuanLyTourDuLich.DAL.Models
         [StringLength(50)]
         public string Status { get; set; }
         public virtual Tours Tours { get; set; }
+        public bool IsRated { get; set; }
 
         public virtual User_tour User_tour { get; set; }
+
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Ratings> Ratings { get; set; }
     }
 }

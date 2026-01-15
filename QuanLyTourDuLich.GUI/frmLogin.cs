@@ -8,8 +8,7 @@ namespace QuanLyTourDuLich.GUI
     public partial class frmLogin : Form
     {
         private UserBUS userBUS;
-        // Thêm Guna2ShadowForm để tạo hiệu ứng đổ bóng đẹp
-        private Guna.UI2.WinForms.Guna2ShadowForm guna2ShadowForm1;
+        private Guna.UI2.WinForms.Guna2ShadowForm guna2ShadowForm1;// Hiệu ứng đổ bóng
 
         public frmLogin()
         {
@@ -104,15 +103,9 @@ namespace QuanLyTourDuLich.GUI
                 Application.Exit();
             }
         }
-
-        // Thêm nút đóng (X) trên GunaControlBox (Giữ nguyên)
         private void guna2ControlBox1_Click(object sender, EventArgs e)
         {
             Application.Exit();
         }
     }
-    //public static class LoginSession
-    //{
-    //    public static User_tour LoggedInUser { get; set; } = null;
-    //}
 }

@@ -12,8 +12,8 @@ namespace QuanLyTourDuLich.DAL.Models
         public User_tour()
         {
             Bookings = new HashSet<Bookings>();
+            Ratings = new HashSet<Ratings>();
         }
-
         [Key]
         [StringLength(10)]
         public string ID_user { get; set; }
@@ -40,5 +40,8 @@ namespace QuanLyTourDuLich.DAL.Models
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Bookings> Bookings { get; set; }
+
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Ratings> Ratings { get; set; }
     }
 }

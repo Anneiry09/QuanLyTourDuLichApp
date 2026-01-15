@@ -38,8 +38,8 @@ namespace QuanLyTourDuLich.GUI
             if (password != confirmPassword) errors.Add("Xác nhận mật khẩu không khớp.");
             if (string.IsNullOrEmpty(fullName)) errors.Add("Họ và tên không được để trống.");
             if (string.IsNullOrEmpty(email)) errors.Add("Email không được để trống.");
-            // Có thể thêm validate định dạng email ở đây nếu muốn
-            // if (!userBUS.IsValidEmail(email)) errors.Add("Định dạng email không hợp lệ."); // Nếu bạn có hàm IsValidEmail trong BUS
+            // validate định dạng email ở đây
+             if (!userBUS.IsValidEmail(email)) errors.Add("Định dạng email không hợp lệ."); //hàm IsValidEmail trong BUS
 
             // Validate phone là số (chỉ kiểm tra nếu người dùng nhập)
             if (!string.IsNullOrEmpty(phone) && !int.TryParse(phone, out _))
